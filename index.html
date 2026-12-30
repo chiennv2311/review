@@ -33,7 +33,6 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;b
 select{appearance:none;padding-right:44px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%232d307f' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
 textarea{min-height:300px;resize:vertical;display:block}
 #idea{min-height:180px}
-.opt{font-weight:400;color:var(--muted)}
 ::placeholder{color:#6b6e8c;opacity:1}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #aab0e6;outline-offset:1px;border-color:var(--navy)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
@@ -79,8 +78,8 @@ header{padding:14px 16px}header img{width:180px}}
         <select id="episode" name="episode" required aria-describedby="e-episode"></select><p class="err" id="e-episode"></p></div>
       <div class="f"><label for="review">Bạn tâm đắc về nội dung nào, chia sẻ đánh giá của bạn</label>
         <textarea id="review" name="review" maxlength="10000" required aria-describedby="e-review"></textarea><p class="err" id="e-review"></p></div>
-      <div class="f"><label for="idea">Đóng góp ý kiến cá nhân của bạn để công tác truyền thông hệ thống được cải thiện tốt hơn <span class="opt">(không bắt buộc)</span></label>
-        <textarea id="idea" name="idea" maxlength="10000"></textarea></div>
+      <div class="f"><label for="idea">Đóng góp ý kiến cá nhân của bạn để công tác truyền thông hệ thống được cải thiện tốt hơn</label>
+        <textarea id="idea" name="idea" maxlength="10000" required aria-describedby="e-idea"></textarea><p class="err" id="e-idea"></p></div>
       <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
       <button id="send" type="submit">Gửi bài</button>
       <p id="msg" class="err" role="alert"></p>
@@ -110,8 +109,7 @@ const DEFAULTS = {
 const DEADLINE = Date.parse('2027-01-04T20:00:00+07:00');
 const DRAFT = 'review-phim-nhap';
 const FIELDS = { name: 'Bạn chưa nhập họ và tên.', unit: 'Bạn chưa chọn cơ sở/phòng ban.',
-  episode: 'Bạn chưa chọn tập phim.', review: 'Bạn chưa viết phần chia sẻ.' };
-const DRAFT_KEYS = [...Object.keys(FIELDS), 'idea'];
+  episode: 'Bạn chưa chọn tập phim.', review: 'Bạn chưa viết phần chia sẻ.', idea: 'Bạn chưa viết ý kiến đóng góp.' };
 const $ = id => document.getElementById(id);
 const form = $('form');
 const newId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
@@ -138,10 +136,10 @@ function applyDeadline(ms, now) {
   form.hidden = over || !$('done').hidden;
 }
 function store(fn) { try { return fn(localStorage); } catch (e) { return null; } }
-function save() { store(s => s.setItem(DRAFT, JSON.stringify(Object.fromEntries(DRAFT_KEYS.map(k => [k, $(k).value]))))); }
+function save() { store(s => s.setItem(DRAFT, JSON.stringify(Object.fromEntries(Object.keys(FIELDS).map(k => [k, $(k).value]))))); }
 function restore() {
   const d = store(s => JSON.parse(s.getItem(DRAFT) || '{}')) || {};
-  for (const k of DRAFT_KEYS) if (d[k] && !$(k).value) $(k).value = d[k];
+  for (const k in FIELDS) if (d[k] && !$(k).value) $(k).value = d[k];
 }
 function check(k) {
   const bad = !$(k).value.trim();
@@ -160,7 +158,7 @@ fetch(API_URL + '?action=danhmuc').then(r => r.json()).then(d => {
 
 form.addEventListener('input', e => {
   save();
-  if (e.target.name in FIELDS && e.target.getAttribute('aria-invalid') === 'true') check(e.target.name);
+  if (e.target.getAttribute('aria-invalid') === 'true') check(e.target.name);
 });
 form.addEventListener('submit', async e => {
   e.preventDefault();
