@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chia sẻ cảm nhận phim “Lộ trình của riêng con” | Tân Thời Đại</title>
+<meta name="description" content="Chọn tập phim bạn tâm đắc trong series “Lộ trình của riêng con” và gửi đánh giá của bạn.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2d307f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chia sẻ cảm nhận phim “Lộ trình của riêng con”">
+<meta property="og:description" content="Chọn tập phim bạn tâm đắc và gửi đánh giá của bạn.">
+<meta property="og:url" content="https://review.tanthoidai.edu.vn/">
+<meta property="og:image" content="https://review.tanthoidai.edu.vn/assets/og.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<style>
+@font-face{font-family:"Open Sans";src:url(assets/os-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(assets/os-Bold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(assets/os-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{color-scheme:light;--navy:#2d307f;--red:#d91d2a;--yellow:#f7d107;--ink:#1f2147;--muted:#585b7a;--line:#8a8eb0;--tint:#eef0fa}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--tint);color:var(--ink);font:16px/1.6 "Open Sans","Segoe UI",Arial,sans-serif;display:flex;flex-direction:column}
+header{background:#fff;padding:16px 24px}
+header img{display:block;width:200px;height:auto}
+main{flex:1;width:100%;max-width:1160px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start;align-content:start}
+h1{margin:0 0 16px;font-size:40px;line-height:1.2;font-weight:800;color:var(--navy);text-wrap:balance}
+.intro p{margin:0 0 20px;font-size:18px;max-width:36ch}
+.intro a{color:var(--navy);font-weight:700;text-underline-offset:4px}
+.card{background:#fff;border-radius:20px;padding:36px}
+.f{margin-bottom:24px}
+label{display:block;font-weight:700;margin-bottom:8px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+select{appearance:none;padding-right:44px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%232d307f' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+textarea{min-height:300px;resize:vertical;display:block}
+::placeholder{color:#6b6e8c;opacity:1}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #aab0e6;outline-offset:1px;border-color:var(--navy)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+[aria-invalid=true]{border-color:var(--red)}
+.err{color:#b81522;font-size:14px;margin:6px 0 0}
+.err:empty{display:none}
+button{font:inherit;font-weight:700;border-radius:999px;padding:14px 40px;border:2px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+button:hover{background:#1c1e52}
+button:disabled{opacity:.65;cursor:progress}
+button.alt{background:#fff;color:var(--navy)}
+button.alt:hover{background:var(--tint)}
+#msg{margin:16px 0 0}
+.hp{position:absolute;left:-9999px}
+#done h2{margin:0 0 12px;font-size:28px;line-height:1.3;color:var(--navy)}
+#done p{margin:0 0 24px}
+[hidden]{display:none!important}
+footer{background:var(--navy);color:#fff;text-align:center;padding:16px 24px;font-size:14px}
+footer a{color:#fff}
+@media(max-width:860px){
+main{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 16px 40px}
+h1{font-size:30px}.intro p{font-size:16px;margin-bottom:12px;max-width:none}
+.card{padding:24px 18px;border-radius:16px}button{width:100%}
+header{padding:14px 16px}header img{width:180px}}
+</style>
+</head>
+<body>
+<header><img src="assets/logo.png" width="640" height="185" alt="Hệ thống Giáo dục Tân Thời Đại"></header>
+<main>
+  <div class="intro">
+    <h1>Tập phim nào khiến bạn tâm đắc nhất?</h1>
+    <p>Chia sẻ cảm nhận của bạn về series phim “Lộ trình của riêng con”.</p>
+    <a href="https://www.youtube.com/@TanThoiDaiEdu" target="_blank" rel="noopener">Xem lại các tập phim trên YouTube</a>
+  </div>
+  <div class="card">
+    <form id="form" novalidate>
+      <div class="f"><label for="name">Họ và tên</label>
+        <input id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+      <div class="f"><label for="unit">Cơ sở/phòng ban</label>
+        <select id="unit" name="unit" required aria-describedby="e-unit"></select><p class="err" id="e-unit"></p></div>
+      <div class="f"><label for="episode">Tập phim bạn tâm đắc</label>
+        <select id="episode" name="episode" required aria-describedby="e-episode"></select><p class="err" id="e-episode"></p></div>
+      <div class="f"><label for="review">Bạn tâm đắc về nội dung nào, chia sẻ đánh giá của bạn</label>
+        <textarea id="review" name="review" maxlength="10000" required aria-describedby="e-review"></textarea><p class="err" id="e-review"></p></div>
+      <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <button id="send" type="submit">Gửi bài</button>
+      <p id="msg" class="err" role="alert"></p>
+    </form>
+    <div id="done" tabindex="-1" hidden>
+      <h2>Đã nhận bài của bạn</h2>
+      <p>Cảm ơn bạn đã dành thời gian xem phim và chia sẻ cảm nhận.</p>
+      <button type="button" class="alt" id="again">Gửi thêm bài cho tập khác</button>
+    </div>
+  </div>
+</main>
+<footer>Hotline 089 809 5599 · <a href="https://tanthoidai.edu.vn">tanthoidai.edu.vn</a></footer>
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbwuf26EuHcgDZOEZer_ygyVsrSmeTdq3tF0AMeVqrrL2TtIDKDccO91Q2flJR9TQnUzwg/exec';
+// Danh sách dự phòng. Bản chính nằm ở tab "Danh mục" trong Google Sheet, trang tự tải về khi mở.
+const DEFAULTS = {
+  units: ['Mầm non Nguyễn Xiển', 'Mầm non An Khánh', 'Mầm non Thanh Đàm', 'Mầm non Ocean Park', 'Tiểu học Tân Thời Đại',
+    'THCS Tân Thời Đại', 'FAPC', 'B2F', 'Phòng Marketing – Tuyển sinh', 'Phòng Tài chính – Kế toán', 'Khối Văn phòng (phòng ban khác)'],
+  episodes: ['Tập 1: Hệ thống Giáo dục Tân Thời Đại', 'Tập 2: Trạm xuất phát', 'Tập 3: Kích hoạt tiềm năng',
+    'Tập 4: Chuyện của Khánh Linh', 'Tập 5: Những người đồng hành', 'Tập 6: Đồng hành cùng phi hành gia'],
+};
+const DRAFT = 'review-phim-nhap';
+const FIELDS = { name: 'Bạn chưa nhập họ và tên.', unit: 'Bạn chưa chọn cơ sở/phòng ban.',
+  episode: 'Bạn chưa chọn tập phim.', review: 'Bạn chưa viết phần chia sẻ.' };
+const $ = id => document.getElementById(id);
+const form = $('form');
+const newId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+let postId = newId();
+
+function fill(sel, list, first) {
+  const keep = sel.value;
+  sel.replaceChildren(new Option(first, ''), ...list.map(t => new Option(t, t)));
+  if (list.includes(keep)) sel.value = keep;
+}
+function fillAll(d) {
+  fill($('unit'), d.units, 'Chọn cơ sở/phòng ban');
+  fill($('episode'), d.episodes, 'Chọn tập phim');
+}
+function store(fn) { try { return fn(localStorage); } catch (e) { return null; } }
+function save() { store(s => s.setItem(DRAFT, JSON.stringify(Object.fromEntries(Object.keys(FIELDS).map(k => [k, $(k).value]))))); }
+function restore() {
+  const d = store(s => JSON.parse(s.getItem(DRAFT) || '{}')) || {};
+  for (const k in FIELDS) if (d[k] && !$(k).value) $(k).value = d[k];
+}
+function check(k) {
+  const bad = !$(k).value.trim();
+  $('e-' + k).textContent = bad ? FIELDS[k] : '';
+  $(k).setAttribute('aria-invalid', bad);
+  return !bad;
+}
+
+fillAll(DEFAULTS);
+restore();
+fetch(API_URL + '?action=danhmuc').then(r => r.json()).then(d => {
+  if (d.ok && d.units.length && d.episodes.length) { fillAll(d); restore(); }
+}).catch(() => {});
+
+form.addEventListener('input', e => {
+  save();
+  if (e.target.getAttribute('aria-invalid') === 'true') check(e.target.name);
+});
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  $('msg').textContent = '';
+  const bad = Object.keys(FIELDS).filter(k => !check(k));
+  if (bad.length) { $(bad[0]).focus(); return; }
+  const btn = $('send');
+  btn.disabled = true; btn.textContent = 'Đang gửi…';
+  try {
+    // Chuỗi thuần → text/plain, không cần preflight CORS với Apps Script
+    const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), id: postId }) });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || '');
+    postId = newId();
+    $('episode').value = ''; $('review').value = '';
+    save();
+    form.hidden = true; $('done').hidden = false; $('done').focus();
+  } catch (err) {
+    $('msg').textContent = 'Chưa gửi được bài. Nội dung vẫn được giữ trên máy này, bạn kiểm tra mạng rồi bấm Gửi bài lại.';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Gửi bài';
+  }
+});
+$('again').addEventListener('click', () => { $('done').hidden = true; form.hidden = false; $('episode').focus(); });
+</script>
+</body>
+</html>
